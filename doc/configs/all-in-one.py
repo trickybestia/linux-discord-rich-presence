@@ -13,6 +13,7 @@ def cmd(command):
 def update():
     return [{
         'application_id': 000000000000000000,
+        # 'name': 'linux-discord-rich-presence',
         'state': cmd('uname -r'),   # Use `cmd('command_to_run')` if you want to run command like in terminal and show it's result, otherwise if you want show text here comment this line andd uncomment next:
         # 'state': 'Your text',
         'details': cmd('uname -n'), # same here 
@@ -23,6 +24,7 @@ def update():
         'buttons': [{'label': 'some_button',
                     'url': 'https://example.com/'
                      }],
+        # Omit this field entirely to get the multi-line details view
         'party': [1, 3], # 'party': [current party size, max party size],
     }]
 

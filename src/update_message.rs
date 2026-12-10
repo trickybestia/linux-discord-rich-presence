@@ -25,6 +25,8 @@ pub type UpdateMessage = Vec<UpdateMessageItem>;
 pub struct UpdateMessageItem {
     pub application_id: u64,
     #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
     pub state: Option<String>,
     #[serde(default)]
     pub details: Option<String>,
