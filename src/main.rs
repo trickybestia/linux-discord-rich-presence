@@ -26,7 +26,6 @@ mod update_message;
 use std::{path::PathBuf, time::Duration};
 
 use clap::Parser;
-use lazy_static::lazy_static;
 use log::{info, warn};
 use rich_presence_config::RichPresenceConfig;
 use simplelog::{ColorChoice, ConfigBuilder, LevelFilter, TermLogger, TerminalMode};
@@ -37,9 +36,7 @@ use tokio::{
 
 use crate::{rich_presence_controller::RichPresenceController, update_message::UpdateMessage};
 
-lazy_static! {
-    static ref UPDATE_DELAY: Duration = Duration::from_secs(10);
-}
+const UPDATE_DELAY: Duration = Duration::from_secs(10);
 
 async fn process_rich_presence(mut updates_receiver: Receiver<UpdateMessage>) {
     let mut controller = RichPresenceController::new();
@@ -47,7 +44,7 @@ async fn process_rich_presence(mut updates_receiver: Receiver<UpdateMessage>) {
     let mut last_message = UpdateMessage::new();
 
     loop {
-        let message = timeout(*UPDATE_DELAY, updates_receiver.recv()).await;
+        let message = timeout(UPDATE_DELAY, updates_receiver.recv()).await;
 
         if let Ok(Some(message)) = message {
             last_message = message;
