@@ -78,6 +78,23 @@
                 "items": {
                     "type": "integer"
                 }
+            },
+            "activity_type": {
+                "type": "string",
+                "enum": [
+                    "playing",
+                    "listening",
+                    "watching",
+                    "competing"
+                ]
+            },
+            "status_display_type": {
+                "type": "string",
+                "enum": [
+                    "name",
+                    "state",
+                    "details"
+                ]
             }
         },
         "required": [

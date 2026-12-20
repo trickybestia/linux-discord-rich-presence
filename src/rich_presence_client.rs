@@ -20,9 +20,10 @@
 use std::error::Error;
 
 use discord_rich_presence::{
-    activity::{Activity, Assets, Button, Party, Timestamps},
+    activity::{Activity, ActivityType, Assets, Button, Party, StatusDisplayType, Timestamps},
     DiscordIpc, DiscordIpcClient,
 };
+use log::warn;
 
 use crate::update_message::UpdateMessageItem;
 
@@ -84,6 +85,44 @@ impl RichPresenceClient {
             let party = Party::new().size(party_size);
 
             activity = activity.party(party);
+        }
+
+        if let Some(activity_type) =
+            message
+                .activity_type
+                .as_ref()
+                .and_then(|activity_type| match activity_type.as_str() {
+                    "playing" => Some(ActivityType::Playing),
+                    "listening" => Some(ActivityType::Listening),
+                    "watching" => Some(ActivityType::Watching),
+                    "competing" => Some(ActivityType::Competing),
+                    _ => {
+                        warn!("Unknown activity_type: `{}`, ignoring.", activity_type);
+                        None
+                    }
+                })
+        {
+            activity = activity.activity_type(activity_type);
+        }
+
+        if let Some(status_display_type) =
+            message
+                .status_display_type
+                .as_ref()
+                .and_then(|status_display_type| match status_display_type.as_str() {
+                    "name" => Some(StatusDisplayType::Name),
+                    "state" => Some(StatusDisplayType::State),
+                    "details" => Some(StatusDisplayType::Details),
+                    _ => {
+                        warn!(
+                            "Unknown status_display_type: `{}`, ignoring.",
+                            status_display_type
+                        );
+                        None
+                    }
+                })
+        {
+            activity = activity.status_display_type(status_display_type);
         }
 
         if !message.buttons.is_empty() {

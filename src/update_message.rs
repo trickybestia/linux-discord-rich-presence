@@ -42,6 +42,10 @@ pub struct UpdateMessageItem {
     pub buttons: Vec<Button>,
     #[serde(default)]
     pub party: Option<[i32; 2]>,
+    #[serde(default)]
+    pub activity_type: Option<String>,
+    #[serde(default)]
+    pub status_display_type: Option<String>,
 }
 
 #[derive(Deserialize)]

@@ -21,7 +21,9 @@ while true; do
                 "url": "https://example.com/" \
             } \
         ], \
-        "party": [1, 3] \
+        "party": [1, 3], \
+        "activity_type": "playing", \
+        "status_display_type": "name" \
     } \
 ]
 EOF

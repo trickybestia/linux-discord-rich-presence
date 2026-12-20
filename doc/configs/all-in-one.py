@@ -26,6 +26,8 @@ def update():
                      }],
         # Omit this field entirely to get the multi-line details view
         'party': [1, 3], # 'party': [current party size, max party size],
+        # 'activity_type': 'playing', # Optional. One of: 'playing', 'listening', 'watching', 'competing'
+        # 'status_display_type': 'name', # Optional. One of: 'name', 'state', 'details'
     }]
 
 while True:
