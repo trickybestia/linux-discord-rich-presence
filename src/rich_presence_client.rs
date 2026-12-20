@@ -32,7 +32,7 @@ pub struct RichPresenceClient {
 
 impl RichPresenceClient {
     pub fn new(application_id: u64) -> Result<Self, Box<dyn Error>> {
-        let mut client = DiscordIpcClient::new(&application_id.to_string())?;
+        let mut client = DiscordIpcClient::new(&application_id.to_string());
 
         client.connect()?;
 
@@ -48,6 +48,9 @@ impl RichPresenceClient {
         let mut activity = Activity::new();
         let mut buttons = Vec::new();
 
+        if let Some(name) = &message.name {
+            activity = activity.name(name.as_str());
+        }
         if let Some(state) = &message.state {
             activity = activity.state(state.as_str());
         }

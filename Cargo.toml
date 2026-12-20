@@ -10,7 +10,7 @@ strip = true
 lto = true
 
 [dependencies]
-discord-rich-presence = "0.2"
+discord-rich-presence = "1.1"
 clap = { version = "3", features = ["derive"] }
 log = "0.4"
 simplelog = "0.12"
