@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.0 (2026-12-20)
+
+* Add "name" field by @dollshinatama.
+* Add "status_display_type", "activity_type" fields.
+* Update dependencies.
+
 ## 3.3.0 (2026-02-05)
 
 * Allow for total absence of party object *by demif1end*.
