@@ -1,6 +1,7 @@
 [
     {
         "application_id": 0,
+        "name": "My Amazing Application!",
         "state": "Your state",
         "details": "Your details",
         "large_image": {

@@ -5,6 +5,7 @@ while true; do
 [ \
     { \
         "application_id": 0, \
+        "name": "My Amazing Application!", \
         "state": "$(uname -r)", \
         "details": "$(uname -n)", \
         "large_image": { \

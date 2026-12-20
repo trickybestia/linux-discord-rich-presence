@@ -6,6 +6,9 @@
             "application_id": {
                 "type": "integer"
             },
+            "name": {
+                "type": "string"
+            },
             "state": {
                 "type": "string"
             },
